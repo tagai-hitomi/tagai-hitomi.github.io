@@ -359,6 +359,20 @@ a:hover{ color: var(--accent); }
   padding: 0;
   list-style: none;
   display: grid;
+  /* 更新が増えても枠が大きくなりすぎないよう、3〜4件分で高さをとめて
+     残りは枠の中をスクロールできるようにしています。 */
+  max-height: 11.5rem;
+  overflow-y: auto;
+  padding-right: .35rem;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.updates-list::-webkit-scrollbar{ width: 6px; }
+.updates-list::-webkit-scrollbar-track{ background: transparent; }
+.updates-list::-webkit-scrollbar-thumb{
+  background: var(--line);
+  border-radius: 999px;
 }
 /* 日付と本文は横並び。幅が足りないときは本文が自動で次の行へ回り込み、
    中途半端な位置で折り返さないようにしています。 */
