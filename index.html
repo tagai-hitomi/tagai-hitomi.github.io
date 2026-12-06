@@ -359,9 +359,10 @@ a:hover{ color: var(--accent); }
   padding: 0;
   list-style: none;
   display: grid;
-  /* 更新が増えても枠が大きくなりすぎないよう、3〜4件分で高さをとめて
-     残りは枠の中をスクロールできるようにしています。 */
-  max-height: 11.5rem;
+  /* 更新が増えても枠が大きくなりすぎないよう、高さをとめて
+     残りは枠の中をスクロールできるようにしています。
+     狭い画面は本文が何行にもなるので、大きめの上限にしています。 */
+  max-height: 20rem;
   overflow-y: auto;
   padding-right: .35rem;
   overscroll-behavior: contain;
@@ -413,6 +414,8 @@ a:hover{ color: var(--accent); }
 /* 広い画面では、更新情報は詰まった小さめの帯にしておく（本文を押し下げない） */
 @media (min-width: 40rem){
   .updates-card{ max-width: 46rem; }
+  /* 広い画面では行列が短いので、4件ほど見える高さに。 */
+  .updates-list{ max-height: 11.5rem; }
 }
 
 /* ---------- カード共通 ---------- */
