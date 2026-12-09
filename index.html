@@ -834,7 +834,7 @@ a.work:hover{
 .work--video .work-title{ line-height: 1.5; word-break: auto-phrase; }
 .work--video .work-go{ margin-top: .35rem; }
 
-/* ---------- ボイスサンプル ---------- */
+/* ---------- ボイスサンプル（ページ内再生プレーヤー） ---------- */
 .samples{
   display: grid;
   gap: .75rem;
@@ -845,82 +845,132 @@ a.work:hover{
 }
 .sample{ display: flex; }
 
-.sample-link{
-  display: flex; align-items: center; gap: .9rem;
+.sample-player{
+  display: flex;
+  align-items: center;
+  gap: .95rem;
   width: 100%;
-  padding: .95rem 1.05rem;
+  padding: .9rem 1.05rem;
   background: var(--paper-card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  color: inherit;
-  text-decoration: none;
-  transition: border-color .2s ease, transform .2s ease, background-color .2s ease;
+  transition: border-color .2s ease, background-color .25s ease, box-shadow .25s ease;
 }
-.sample-link:hover{
+.sample-player:hover{ border-color: #d9cdbb; }
+.sample-player.is-playing{
   border-color: var(--accent);
-  transform: translateY(-1px);
-  color: inherit;
+  background: #fffdf7;
+  box-shadow:
+    0 1px 2px rgba(38,35,31,.04),
+    0 12px 26px -20px rgba(163,86,58,.85);
 }
 
-.sample-icon{
+.sample-play{
   flex: 0 0 auto;
   display: grid; place-items: center;
-  width: 2.45rem; height: 2.45rem;
+  width: 2.6rem; height: 2.6rem;
+  padding: 0;
+  border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--accent-wash);
   color: var(--accent-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
-.sample-icon svg{ width: 1rem; height: 1rem; }
+.sample-play:hover{ background: var(--accent); border-color: var(--accent); color: #fff; }
+.sample-play:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.sample-player.is-playing .sample-play{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.sample-play svg{ display: block; width: 1rem; height: 1rem; }
+.sample-play .i-pause{ display: none; }
+.sample-player.is-playing .sample-play .i-play{ display: none; }
+.sample-player.is-playing .sample-play .i-pause{ display: block; }
 
-.sample-text{ min-width: 0; flex: 1 1 auto; }
+.sample-main{
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  gap: .1rem;
+}
+.sample-head{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+}
 .sample-title{
-  display: block;
+  min-width: 0;
   word-break: auto-phrase;   /* 対応ブラウザでは日本語を文節で折り返す */
   font-family: var(--serif);
   font-size: 1rem;
   letter-spacing: .06em;
-  line-height: 1.55;
+  line-height: 1.5;
 }
-.sample-cat{
-  display: block;
-  margin-top: .1rem;
-  font-size: .72rem;
-  letter-spacing: .12em;
-  color: var(--ink-faint);
-}
-.sample-ext{
+.sample-time{
   flex: 0 0 auto;
-  font-size: .7rem;
-  letter-spacing: .08em;
+  font-family: var(--latin);
+  font-size: .72rem;
+  letter-spacing: .05em;
   color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
 }
+.sample-player.is-playing .sample-time{ color: var(--accent-ink); }
 
-/* サムネイルつきのサンプル（YouTube） */
-.sample-link--thumb{
-  flex-direction: column;
-  align-items: stretch;
-  gap: 0;
-  padding: 0;
-  overflow: hidden;
-}
-.sample-link--thumb .thumb{
+/* シークバー（input[type=range]。進んだぶんを --p で塗る） */
+.sample-seek{
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 1.35rem;   /* 指でも押さえやすい高さ（バー自体は中央の4px） */
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  --p: 0%;
 }
-.sample-link--thumb .sample-body{
-  display: block;
-  padding: .95rem 1.05rem 1.05rem;
+.sample-seek::-webkit-slider-runnable-track{
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) var(--p), var(--line) var(--p));
 }
-.sample-link--thumb .sample-ext{
-  display: block;
-  margin-top: .5rem;
+.sample-seek::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  appearance: none;
+  width: .78rem; height: .78rem;
+  margin-top: -4px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper-card);
+  box-shadow: 0 1px 3px rgba(38,35,31,.22);
 }
-.sample-link--thumb .play-badge{
-  left: .55rem; bottom: .55rem;
-  width: 2.1rem; height: 2.1rem;
+.sample-seek::-moz-range-track{
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
 }
-.sample-link--thumb .play-badge svg{ width: .8rem; height: .8rem; }
+.sample-seek::-moz-range-progress{
+  height: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.sample-seek::-moz-range-thumb{
+  width: .62rem; height: .62rem;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--paper-card);
+}
+.sample-seek:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
 
+/* 音声はカスタムUIから動かすので、そのままでは見せない
+   （JavaScript が無効なときは noscript のスタイルで標準プレーヤーを出します） */
+.sample audio{ display: none; }
+
+/* JavaScript が無効なときの案内 */
 .sample-note{
   margin: 1.1rem 0 0;
   font-size: .8125rem;
@@ -1328,7 +1378,7 @@ a.work:hover{
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
   }
-  .btn:hover, .work:hover, a.work:hover, .video-card:hover, .sample-link:hover, .writing-card:hover{ transform: none; }
+  .btn:hover, .work:hover, a.work:hover, .video-card:hover, .sample-player:hover, .writing-card:hover{ transform: none; }
 }
 </style>
 </head>
@@ -1580,7 +1630,8 @@ a.work:hover{
   <!-- =========================================================
        04 ボイスサンプル
        編集ポイント: サンプルを増やすときは <li class="sample"> … </li> を
-       コピーして、タイトルとURLを差し替えてください（並び順に表示されます）。
+       コピーして、タイトル・音声ファイル（audio/…）・長さ（data-duration、秒）を
+       差し替えてください（並び順に表示されます）。
        長いタイトルは class="sample sample--wide" にすると幅いっぱいに広がります。
        ========================================================= -->
   <section class="sec" id="samples" aria-labelledby="samples-title">
@@ -1588,87 +1639,149 @@ a.work:hover{
       <div class="sec-head">
         <p class="sec-label">04 — Voice Samples</p>
         <h2 class="sec-title" id="samples-title">ボイスサンプル</h2>
-        <p class="sec-lead">タップすると Google ドライブが開きます。</p>
+        <p class="sec-lead">再生ボタンを押すと、ページ上でそのまま聴けます。</p>
       </div>
 
       <ul class="samples" id="sample-list">
         <li class="sample">
-          <a class="sample-link" href="https://drive.google.com/file/d/1fkY_RqPTYT6MLCULnMM1pqxki0Y9yCWF/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-            <span class="sample-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-            <span class="sample-text">
-              <span class="sample-title">セリフ 1</span>
-            </span>
-            <span class="sample-ext" aria-hidden="true">聴く ↗</span>
-          </a>
+          <div class="sample-player" data-duration="24">
+            <button class="sample-play" type="button" aria-label="セリフ 1を再生">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z"/></svg>
+            </button>
+            <div class="sample-main">
+              <div class="sample-head">
+                <span class="sample-title">セリフ 1</span>
+                <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:24</span></span>
+              </div>
+              <input class="sample-seek" type="range" min="0" max="24" value="0" step="0.1" aria-label="セリフ 1の再生位置">
+              <audio preload="none" src="audio/serifu-1.mp3"></audio>
+            </div>
+          </div>
         </li>
         <li class="sample">
-          <a class="sample-link" href="https://drive.google.com/file/d/1qrFS7hlIP7QDOvZh3-HCQpyj3KoT-ppO/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-            <span class="sample-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-            <span class="sample-text">
-              <span class="sample-title">セリフ 2</span>
-            </span>
-            <span class="sample-ext" aria-hidden="true">聴く ↗</span>
-          </a>
+          <div class="sample-player" data-duration="24">
+            <button class="sample-play" type="button" aria-label="セリフ 2を再生">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z"/></svg>
+            </button>
+            <div class="sample-main">
+              <div class="sample-head">
+                <span class="sample-title">セリフ 2</span>
+                <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:24</span></span>
+              </div>
+              <input class="sample-seek" type="range" min="0" max="24" value="0" step="0.1" aria-label="セリフ 2の再生位置">
+              <audio preload="none" src="audio/serifu-2.mp3"></audio>
+            </div>
+          </div>
         </li>
         <li class="sample">
-          <a class="sample-link" href="https://drive.google.com/file/d/1CuxuslU0W_8Uwxb-EZ9cwrmMKfEduvzG/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-            <span class="sample-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-            <span class="sample-text">
-              <span class="sample-title">セリフ 3</span>
-            </span>
-            <span class="sample-ext" aria-hidden="true">聴く ↗</span>
-          </a>
-        </li>
-
-        <li class="sample">
-          <a class="sample-link" href="https://drive.google.com/file/d/1lwntASCuk6Q0a-QeakRxFPD_hxlZ4xpU/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-            <span class="sample-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-            <span class="sample-text">
-              <span class="sample-title">ナレーション 1</span>
-            </span>
-            <span class="sample-ext" aria-hidden="true">聴く ↗</span>
-          </a>
-        </li>
-        <li class="sample">
-          <a class="sample-link" href="https://drive.google.com/file/d/1nJY2GOynNOtQddkVpM5By2NEiKNWhrnv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-            <span class="sample-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-            <span class="sample-text">
-              <span class="sample-title">ナレーション 2</span>
-            </span>
-            <span class="sample-ext" aria-hidden="true">聴く ↗</span>
-          </a>
-        </li>
-        <li class="sample">
-          <a class="sample-link" href="https://drive.google.com/file/d/1M-KaV2GRzgzssQ9owCH8msMVHMix3WTr/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-            <span class="sample-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-            <span class="sample-text">
-              <span class="sample-title">ナレーション 3</span>
-            </span>
-            <span class="sample-ext" aria-hidden="true">聴く ↗</span>
-          </a>
-        </li>
-        <li class="sample">
-          <a class="sample-link" href="https://drive.google.com/file/d/1z1DlzR0UwFOT2X5o0BKouROY44_xhnuq/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-            <span class="sample-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-            <span class="sample-text">
-              <span class="sample-title">ナレーション 4</span>
-            </span>
-            <span class="sample-ext" aria-hidden="true">聴く ↗</span>
-          </a>
+          <div class="sample-player" data-duration="29">
+            <button class="sample-play" type="button" aria-label="セリフ 3を再生">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z"/></svg>
+            </button>
+            <div class="sample-main">
+              <div class="sample-head">
+                <span class="sample-title">セリフ 3</span>
+                <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:29</span></span>
+              </div>
+              <input class="sample-seek" type="range" min="0" max="29" value="0" step="0.1" aria-label="セリフ 3の再生位置">
+              <audio preload="none" src="audio/serifu-3.mp3"></audio>
+            </div>
+          </div>
         </li>
 
         <li class="sample">
-          <a class="sample-link" href="https://drive.google.com/file/d/1cu3e-KJTkjcb5I4GQltjqKJT--698oD5/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-            <span class="sample-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
-            <span class="sample-text">
-              <span class="sample-title">予告</span>
-            </span>
-            <span class="sample-ext" aria-hidden="true">聴く ↗</span>
-          </a>
+          <div class="sample-player" data-duration="44">
+            <button class="sample-play" type="button" aria-label="ナレーション 1を再生">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z"/></svg>
+            </button>
+            <div class="sample-main">
+              <div class="sample-head">
+                <span class="sample-title">ナレーション 1</span>
+                <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:44</span></span>
+              </div>
+              <input class="sample-seek" type="range" min="0" max="44" value="0" step="0.1" aria-label="ナレーション 1の再生位置">
+              <audio preload="none" src="audio/narration-1.mp3"></audio>
+            </div>
+          </div>
+        </li>
+        <li class="sample">
+          <div class="sample-player" data-duration="32">
+            <button class="sample-play" type="button" aria-label="ナレーション 2を再生">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z"/></svg>
+            </button>
+            <div class="sample-main">
+              <div class="sample-head">
+                <span class="sample-title">ナレーション 2</span>
+                <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:32</span></span>
+              </div>
+              <input class="sample-seek" type="range" min="0" max="32" value="0" step="0.1" aria-label="ナレーション 2の再生位置">
+              <audio preload="none" src="audio/narration-2.mp3"></audio>
+            </div>
+          </div>
+        </li>
+        <li class="sample">
+          <div class="sample-player" data-duration="28">
+            <button class="sample-play" type="button" aria-label="ナレーション 3を再生">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z"/></svg>
+            </button>
+            <div class="sample-main">
+              <div class="sample-head">
+                <span class="sample-title">ナレーション 3</span>
+                <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:28</span></span>
+              </div>
+              <input class="sample-seek" type="range" min="0" max="28" value="0" step="0.1" aria-label="ナレーション 3の再生位置">
+              <audio preload="none" src="audio/narration-3.mp3"></audio>
+            </div>
+          </div>
+        </li>
+        <li class="sample">
+          <div class="sample-player" data-duration="23">
+            <button class="sample-play" type="button" aria-label="ナレーション 4を再生">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z"/></svg>
+            </button>
+            <div class="sample-main">
+              <div class="sample-head">
+                <span class="sample-title">ナレーション 4</span>
+                <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:23</span></span>
+              </div>
+              <input class="sample-seek" type="range" min="0" max="23" value="0" step="0.1" aria-label="ナレーション 4の再生位置">
+              <audio preload="none" src="audio/narration-4.mp3"></audio>
+            </div>
+          </div>
+        </li>
+
+        <li class="sample">
+          <div class="sample-player" data-duration="109">
+            <button class="sample-play" type="button" aria-label="予告を再生">
+              <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7.5 5h3.2v14H7.5zM13.3 5h3.2v14h-3.2z"/></svg>
+            </button>
+            <div class="sample-main">
+              <div class="sample-head">
+                <span class="sample-title">予告</span>
+                <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">1:49</span></span>
+              </div>
+              <input class="sample-seek" type="range" min="0" max="109" value="0" step="0.1" aria-label="予告の再生位置">
+              <audio preload="none" src="audio/trailer.mp3"></audio>
+            </div>
+          </div>
         </li>
       </ul>
 
-      <p class="sample-note">※ 環境によっては Google アカウントへのログインを求められることがあります。</p>
+      <noscript>
+        <style>
+          .sample audio{ display: block; width: 100%; margin-top: .55rem; }
+          .sample-play, .sample-seek{ display: none; }
+        </style>
+        <p class="sample-note">※ お使いの環境ではページ内の再生に JavaScript を使っています。上のプレーヤーから再生できます。</p>
+      </noscript>
     </div>
   </section>
 
@@ -2076,6 +2189,146 @@ a.work:hover{
   }
 
   update();
+})();
+
+/* =========================================================
+   ボイスサンプル：ページ内で再生するプレーヤー
+   ---------------------------------------------------------
+   ・再生ボタンで再生／一時停止。どれか1つを再生すると、
+     再生中のほかのサンプルは自動で止まります。
+   ・シークバーを動かすと、その位置から再生します。
+   ・音声は押すまで読み込みません（<audio preload="none">）。
+   ・音声ファイルは audio/ フォルダに置いています。
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var roots = Array.prototype.slice.call(document.querySelectorAll(".sample-player"));
+  if (!roots.length) { return; }
+
+  var items = [];
+
+  roots.forEach(function (root) {
+    var audio = root.querySelector("audio");
+    var button = root.querySelector(".sample-play");
+    var seek = root.querySelector(".sample-seek");
+    var cur = root.querySelector(".sample-cur");
+    var dur = root.querySelector(".sample-dur");
+    var titleEl = root.querySelector(".sample-title");
+    if (!audio || !button || !seek) { return; }
+
+    var item = {
+      root: root,
+      audio: audio,
+      button: button,
+      seek: seek,
+      cur: cur,
+      dur: dur,
+      title: titleEl ? titleEl.textContent.trim() : "",
+      seeking: false
+    };
+    items.push(item);
+
+    var fallback = parseFloat(root.getAttribute("data-duration")) || 0;
+
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+    function timeText(sec) {
+      if (!isFinite(sec) || sec < 0) { sec = 0; }
+      var total = Math.floor(sec + 0.001);
+      return Math.floor(total / 60) + ":" + pad(total % 60);
+    }
+
+    function duration() {
+      if (isFinite(audio.duration) && audio.duration > 0) { return audio.duration; }
+      return fallback;
+    }
+
+    // シークバーの塗り（--p）とつまみの位置を合わせる
+    function paint() {
+      var max = parseFloat(seek.max) || 0;
+      var value = parseFloat(seek.value) || 0;
+      seek.style.setProperty("--p", (max > 0 ? (value / max) * 100 : 0) + "%");
+    }
+
+    // 再生していないときだけ、再生位置の表示を音声に合わせる
+    function sync() {
+      var d = duration();
+      if (d > 0) {
+        seek.max = String(d);
+        if (dur) { dur.textContent = timeText(d); }
+      }
+      if (!item.seeking) {
+        seek.value = String(Math.min(audio.currentTime || 0, d || 0));
+        if (cur) { cur.textContent = timeText(audio.currentTime || 0); }
+        paint();
+      }
+    }
+
+    function setState(playing) {
+      root.classList.toggle("is-playing", playing);
+      button.setAttribute("aria-label", item.title + (playing ? "を一時停止" : "を再生"));
+    }
+
+    button.addEventListener("click", function () {
+      if (audio.paused) {
+        // ほかのサンプルが鳴っていたら止めてから再生する
+        items.forEach(function (other) {
+          if (other !== item && !other.audio.paused) { other.audio.pause(); }
+        });
+        var started = audio.play();
+        if (started && started.catch) {
+          started.catch(function () { setState(false); });
+        }
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener("play", function () { setState(true); sync(); });
+    audio.addEventListener("pause", function () { setState(false); });
+    audio.addEventListener("loadedmetadata", sync);
+    audio.addEventListener("durationchange", sync);
+    audio.addEventListener("timeupdate", sync);
+    audio.addEventListener("ended", function () {
+      setState(false);
+      try { audio.currentTime = 0; } catch (e) {}
+      seek.value = "0";
+      if (cur) { cur.textContent = timeText(0); }
+      paint();
+    });
+    audio.addEventListener("error", function () {
+      setState(false);
+      button.disabled = true;
+      seek.disabled = true;
+      if (cur) { cur.textContent = "再生できません"; }
+      if (dur) { dur.textContent = ""; }
+    });
+
+    // シークバー：動かしている間は表示を優先し、位置もその場で移す
+    seek.addEventListener("input", function () {
+      item.seeking = true;
+      var value = parseFloat(seek.value) || 0;
+      if (cur) { cur.textContent = timeText(value); }
+      paint();
+      if (audio.readyState > 0) {
+        try { audio.currentTime = value; } catch (e) {}
+      }
+    });
+    ["change", "pointerup", "mouseup", "touchend", "keyup", "blur"].forEach(function (name) {
+      seek.addEventListener(name, function () {
+        if (!item.seeking) { return; }
+        item.seeking = false;
+        sync();
+      });
+    });
+
+    sync();
+    setState(false);
+  });
+
+  // 音声が読めなかったときは、その場で分かるようにする
+  if (!items.length) { return; }
 })();
 </script>
 </body>
