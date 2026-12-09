@@ -2311,9 +2311,8 @@ a.work:hover{
       var value = parseFloat(seek.value) || 0;
       if (cur) { cur.textContent = timeText(value); }
       paint();
-      if (audio.readyState > 0) {
-        try { audio.currentTime = value; } catch (e) {}
-      }
+      // まだ読み込んでいなくても、押した位置を「再生開始位置」として覚えさせる
+      try { audio.currentTime = value; } catch (e) {}
     });
     ["change", "pointerup", "mouseup", "touchend", "keyup", "blur"].forEach(function (name) {
       seek.addEventListener(name, function () {
