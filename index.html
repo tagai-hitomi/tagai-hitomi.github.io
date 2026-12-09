@@ -1632,6 +1632,9 @@ a.work:hover{
        編集ポイント: サンプルを増やすときは <li class="sample"> … </li> を
        コピーして、タイトル・音声ファイル（audio/…）・長さ（data-duration、秒）を
        差し替えてください（並び順に表示されます）。
+       音声は2種類を用意しています。PC では WAV（非圧縮）、スマホ・タブレットでは
+       MP3（320kbps）を自動で選びます。<audio> の src は MP3（JavaScript が無いとき用）、
+       data-src-wav に同じ名前の WAV を書いてください。
        長いタイトルは class="sample sample--wide" にすると幅いっぱいに広がります。
        ========================================================= -->
   <section class="sec" id="samples" aria-labelledby="samples-title">
@@ -1639,7 +1642,6 @@ a.work:hover{
       <div class="sec-head">
         <p class="sec-label">04 — Voice Samples</p>
         <h2 class="sec-title" id="samples-title">ボイスサンプル</h2>
-        <p class="sec-lead">再生ボタンを押すと、ページ上でそのまま聴けます。</p>
       </div>
 
       <ul class="samples" id="sample-list">
@@ -1655,7 +1657,7 @@ a.work:hover{
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:24</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="24" value="0" step="0.1" aria-label="セリフ 1の再生位置">
-              <audio preload="none" src="audio/serifu-1.mp3"></audio>
+              <audio preload="none" src="audio/serifu-1.mp3" data-src-wav="audio/serifu-1.wav"></audio>
             </div>
           </div>
         </li>
@@ -1671,7 +1673,7 @@ a.work:hover{
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:24</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="24" value="0" step="0.1" aria-label="セリフ 2の再生位置">
-              <audio preload="none" src="audio/serifu-2.mp3"></audio>
+              <audio preload="none" src="audio/serifu-2.mp3" data-src-wav="audio/serifu-2.wav"></audio>
             </div>
           </div>
         </li>
@@ -1687,7 +1689,7 @@ a.work:hover{
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:29</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="29" value="0" step="0.1" aria-label="セリフ 3の再生位置">
-              <audio preload="none" src="audio/serifu-3.mp3"></audio>
+              <audio preload="none" src="audio/serifu-3.mp3" data-src-wav="audio/serifu-3.wav"></audio>
             </div>
           </div>
         </li>
@@ -1704,7 +1706,7 @@ a.work:hover{
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:44</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="44" value="0" step="0.1" aria-label="ナレーション 1の再生位置">
-              <audio preload="none" src="audio/narration-1.mp3"></audio>
+              <audio preload="none" src="audio/narration-1.mp3" data-src-wav="audio/narration-1.wav"></audio>
             </div>
           </div>
         </li>
@@ -1720,7 +1722,7 @@ a.work:hover{
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:32</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="32" value="0" step="0.1" aria-label="ナレーション 2の再生位置">
-              <audio preload="none" src="audio/narration-2.mp3"></audio>
+              <audio preload="none" src="audio/narration-2.mp3" data-src-wav="audio/narration-2.wav"></audio>
             </div>
           </div>
         </li>
@@ -1736,7 +1738,7 @@ a.work:hover{
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:28</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="28" value="0" step="0.1" aria-label="ナレーション 3の再生位置">
-              <audio preload="none" src="audio/narration-3.mp3"></audio>
+              <audio preload="none" src="audio/narration-3.mp3" data-src-wav="audio/narration-3.wav"></audio>
             </div>
           </div>
         </li>
@@ -1752,7 +1754,7 @@ a.work:hover{
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:23</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="23" value="0" step="0.1" aria-label="ナレーション 4の再生位置">
-              <audio preload="none" src="audio/narration-4.mp3"></audio>
+              <audio preload="none" src="audio/narration-4.mp3" data-src-wav="audio/narration-4.wav"></audio>
             </div>
           </div>
         </li>
@@ -1769,7 +1771,7 @@ a.work:hover{
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">1:49</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="109" value="0" step="0.1" aria-label="予告の再生位置">
-              <audio preload="none" src="audio/trailer.mp3"></audio>
+              <audio preload="none" src="audio/trailer.mp3" data-src-wav="audio/trailer.wav"></audio>
             </div>
           </div>
         </li>
@@ -2198,10 +2200,23 @@ a.work:hover{
      再生中のほかのサンプルは自動で止まります。
    ・シークバーを動かすと、その位置から再生します。
    ・音声は押すまで読み込みません（<audio preload="none">）。
-   ・音声ファイルは audio/ フォルダに置いています。
+   ・音声ファイルは audio/ フォルダに、MP3（320kbps）と WAV（非圧縮）の
+     2種類を同じ名前で置いています。PC では WAV、スマホ・タブレットでは
+     MP3 を読み込みます（下の isMobile で判定）。
    ========================================================= */
 (function () {
   "use strict";
+
+  // 端末に合わせて音声を選ぶ：PC は WAV（非圧縮）、スマホ・タブレットは MP3（320kbps）
+  var isMobile = /iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent) ||
+    (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+
+  if (!isMobile) {
+    Array.prototype.forEach.call(document.querySelectorAll(".sample-player audio"), function (el) {
+      var wav = el.getAttribute("data-src-wav");
+      if (wav) { el.setAttribute("src", wav); }
+    });
+  }
 
   var roots = Array.prototype.slice.call(document.querySelectorAll(".sample-player"));
   if (!roots.length) { return; }
