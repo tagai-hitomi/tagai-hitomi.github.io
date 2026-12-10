@@ -1119,34 +1119,89 @@ a.work:hover{
 }
 .writing-body{ display: grid; gap: .5rem; }
 
-/* 執筆：マガジンカードと、その下に続く無料サンプル一覧 */
+/* 執筆：マガジンカードと、その下に続く無料サンプル一覧（折りたたみ式） */
 .writing{ display: grid; gap: .7rem; max-width: 54rem; }
 .writing-samples{
-  padding: 1rem clamp(1.25rem, 4vw, 1.8rem) .85rem;
   background: linear-gradient(0deg, rgba(124,138,116,.05), rgba(124,138,116,.05)), var(--paper-card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+}
+.writing-samples > summary{
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: 1rem clamp(1.25rem, 4vw, 1.8rem);
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: background .2s ease;
+}
+.writing-samples > summary::-webkit-details-marker{ display: none; }
+.writing-samples > summary::marker{ content: ""; }
+.writing-samples > summary:hover{ background: rgba(124,138,116,.06); }
+.writing-samples > summary:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
 }
 .writing-samples-label{
   display: flex;
   align-items: center;
   gap: .75rem;
-  margin: 0 0 .3rem;
+  flex: 1;
+  margin: 0;
   font-family: var(--latin);
-  font-size: .68rem;
-  letter-spacing: .2em;
-  color: var(--ink-faint);
+  font-size: .72rem;
+  letter-spacing: .16em;
+  color: var(--ink-soft);
+  transition: color .2s ease;
 }
+.writing-samples > summary:hover .writing-samples-label{ color: var(--accent-ink); }
 .writing-samples-label::after{
   content: "";
   flex: 1;
   height: 1px;
   background: var(--line);
 }
+/* 開閉のしるし（＋／−）: 落ち着いたテラコッタの丸囲み */
+.writing-samples-mark{
+  position: relative;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid rgba(163,86,58,.32);
+  border-radius: 50%;
+  transition: border-color .2s ease, background .2s ease;
+}
+.writing-samples-mark::before,
+.writing-samples-mark::after{
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: .5rem;
+  height: 1px;
+  background: var(--accent-ink);
+  transform: translate(-50%, -50%);
+  transition: transform .25s ease, opacity .2s ease;
+}
+.writing-samples-mark::after{ transform: translate(-50%, -50%) rotate(90deg); }
+.writing-samples[open] > summary .writing-samples-mark{
+  background: var(--accent-wash);
+  border-color: rgba(163,86,58,.42);
+}
+.writing-samples[open] > summary .writing-samples-mark::after{
+  transform: translate(-50%, -50%) rotate(0deg);
+  opacity: 0;
+}
 .writing-samples-list{
   margin: 0;
-  padding: 0;
+  padding: 0 clamp(1.25rem, 4vw, 1.8rem) .9rem;
   list-style: none;
+  animation: samples-open .22s ease;
+}
+@keyframes samples-open{
+  from{ opacity: 0; transform: translateY(-3px); }
+  to{ opacity: 1; transform: none; }
 }
 .writing-samples-list li + li{ border-top: 1px dashed var(--line); }
 .writing-samples-list a{
@@ -1833,7 +1888,8 @@ a.work:hover{
 
       <!-- 編集ポイント: 連載や記事を増やすときは、このブロックをコピー。
            左の表紙は note の og:image（マガジンのヘッダー画像）です。
-           下の無料サンプルは、無料公開の記事が増えたら <li> をコピーして追加します。 -->
+           下の無料サンプルは、無料公開の記事が増えたら <li> をコピーして追加し、
+           <summary> の「無料サンプルを見る（5本）」の本数も合わせて直してください。 -->
       <div class="writing">
         <a class="writing-card" href="https://note.com/tagai_hitomino/m/m80100d2c896b" target="_blank" rel="noopener noreferrer">
           <span class="writing-thumb thumb">
@@ -1848,9 +1904,18 @@ a.work:hover{
           </div>
         </a>
 
-        <div class="writing-samples" role="group" aria-labelledby="writing-samples-title">
-          <p class="writing-samples-label" id="writing-samples-title">無料サンプル</p>
+        <details class="writing-samples">
+          <summary>
+            <span class="writing-samples-label">無料サンプルを見る（5本）</span>
+            <span class="writing-samples-mark" aria-hidden="true"></span>
+          </summary>
           <ul class="writing-samples-list">
+            <li>
+              <a href="https://note.com/tagai_hitomino/n/naaf0f32861d1" target="_blank" rel="noopener noreferrer">
+                <span class="writing-samples-name">ナレーションサンプル台本『坂の上の小さなカフェ』</span>
+                <span class="writing-samples-ext" aria-hidden="true">↗</span>
+              </a>
+            </li>
             <li>
               <a href="https://note.com/tagai_hitomino/n/n9059a8be7faf" target="_blank" rel="noopener noreferrer">
                 <span class="writing-samples-name">ナレーションサンプル台本『初めてのデート』音声広告</span>
@@ -1876,7 +1941,7 @@ a.work:hover{
               </a>
             </li>
           </ul>
-        </div>
+        </details>
       </div>
     </div>
   </section>
