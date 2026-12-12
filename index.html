@@ -152,7 +152,7 @@ a:hover{ color: var(--accent); }
 /* ---------- ヘッダー（ヒーロー） ---------- */
 .hero{
   position: relative;
-  padding-block: clamp(3rem, 11vw, 7rem) clamp(2.25rem, 7vw, 4rem);
+  padding-block: clamp(1.35rem, 4vw, 2.25rem) clamp(2.25rem, 7vw, 4rem);
   overflow: hidden;
 }
 .hero::before{ /* 背景の淡い円 */
@@ -325,16 +325,20 @@ a:hover{ color: var(--accent); }
 .nav-link:first-child::after{ left: 0; }
 
 /* ---------- 言語切り替え（JP / EN） ----------
-   ナビの右端に固定して、リンクが横スクロールしても常に押せます。 */
-.nav-bar{ display: flex; align-items: center; gap: .5rem; }
-.nav-inner{ flex: 1 1 auto; min-width: 0; }
+   ページ最上部の右上に置きます（.hero-top の中）。
+   追従ナビの文字には重ならないので、ナビはリンクだけのすっきりした帯になります。 */
+.hero-top{
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: clamp(.9rem, 3vw, 1.6rem);
+}
 
 .lang-toggle{
   position: relative;
   flex: 0 0 auto;
   display: inline-flex; align-items: center; gap: .05rem;
   padding: .16rem;
-  margin-block: .45rem;
   background: var(--paper-card);
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -349,14 +353,6 @@ a:hover{ color: var(--accent); }
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 .lang-toggle:hover{ border-color: #d9d2c4; box-shadow: 0 2px 6px -2px rgba(38,35,31,.18); }
-/* リンクが横に流れて切れる位置を、うっすら溶かして見せる */
-.lang-toggle::before{
-  content: "";
-  position: absolute; right: 100%; top: -.3rem; bottom: -.3rem;
-  width: 1.15rem;
-  background: linear-gradient(to right, rgba(250,248,242,0), rgba(250,248,242,.95));
-  pointer-events: none;
-}
 .lang-toggle .lang-opt{
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 2.15rem; height: 1.5rem; padding: 0 .32rem;
@@ -1530,6 +1526,14 @@ html[lang="en"] .foot-credit{ display: block; }
      ヘッダー / 名前とキャッチコピー
      ========================================================= -->
 <header class="hero">
+  <!-- 言語切り替え（JP / EN）: ページ最上部の右上に置いています。
+       移動するときは、この .hero-top の div ごと動かしてください。 -->
+  <div class="wrap hero-top">
+    <button class="lang-toggle" type="button" data-lang-toggle aria-label="英語表示に切り替える" aria-pressed="false">
+      <span class="lang-opt" data-lang-opt="ja" data-on="true">JP</span>
+      <span class="lang-opt" data-lang-opt="en">EN</span>
+    </button>
+  </div>
   <div class="wrap hero-inner">
     <div class="hero-text">
       <p class="hero-eyebrow">Portfolio — Voice &amp; Stage</p>
@@ -1566,7 +1570,7 @@ html[lang="en"] .foot-credit{ display: block; }
      ここに <a class="nav-link" href="#新しいID">名前</a> を一行足してください。
      ========================================================= -->
 <nav class="nav" aria-label="ページ内メニュー" data-i18n-aria="nav.aria">
-  <div class="wrap nav-bar">
+  <div class="wrap">
     <div class="nav-inner">
       <a class="nav-link" href="#profile" data-i18n="nav.profile">プロフィール</a>
       <a class="nav-link" href="#gallery" data-i18n="nav.gallery">ギャラリー</a>
@@ -1576,10 +1580,6 @@ html[lang="en"] .foot-credit{ display: block; }
       <a class="nav-link" href="#writing" data-i18n="nav.writing">執筆</a>
       <a class="nav-link" href="#contact" data-i18n="nav.contact">お問い合わせ</a>
     </div>
-    <button class="lang-toggle" type="button" data-lang-toggle aria-label="英語表示に切り替える" aria-pressed="false">
-      <span class="lang-opt" data-lang-opt="ja" data-on="true">JP</span>
-      <span class="lang-opt" data-lang-opt="en">EN</span>
-    </button>
   </div>
 </nav>
 
@@ -2159,7 +2159,7 @@ html[lang="en"] .foot-credit{ display: block; }
 /* =========================================================
    表示言語の切り替え（JP / EN）
    ---------------------------------------------------------
-   ・ナビ右端の「JP / EN」ボタンで、ページの言葉を切り替えます。
+   ・ページ最上部の右上にある「JP / EN」ボタンで、ページの言葉を切り替えます。
    ・最初は日本語で表示します。URL のうしろに ?lang=en を付けると英語で開きます。
    ・JavaScript が無効なときは日本語のまま表示されます（レイアウトは変わりません）。
    ・英語の文言を直したいときは、下の EN の各行を書き換えてください。
