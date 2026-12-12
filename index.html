@@ -1401,6 +1401,17 @@ a.work:hover{
   color: var(--ink-faint);
   text-transform: uppercase;
 }
+/* 英語表示のときだけ出す、翻訳のクレジット */
+.foot-credit{
+  display: none;
+  margin: .85rem 0 0;
+  font-family: var(--latin);
+  font-size: .7rem;
+  line-height: 1.7;
+  letter-spacing: .04em;
+  color: var(--ink-faint);
+}
+html[lang="en"] .foot-credit{ display: block; }
 
 /* ---------- 大きい画面 ---------- */
 @media (min-width: 40rem){
@@ -2112,9 +2123,13 @@ a.work:hover{
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-inner">
-    <p class="foot-name" data-i18n="foot.name">互ひとみ</p>
-    <p class="foot-note">© 2026 Tagai Hitomi</p>
+  <div class="wrap">
+    <div class="foot-inner">
+      <p class="foot-name" data-i18n="foot.name">互ひとみ</p>
+      <p class="foot-note">© 2026 Tagai Hitomi</p>
+    </div>
+    <!-- 英語表示のときだけ表示されます（日本語表示では出ません） -->
+    <p class="foot-credit" lang="en">English translation: Pickle AI / Supervised by Hitomi Tagai</p>
   </div>
 </footer>
 
