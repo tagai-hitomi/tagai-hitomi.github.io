@@ -330,6 +330,7 @@ a:hover{ color: var(--accent); }
 .nav-inner{ flex: 1 1 auto; min-width: 0; }
 
 .lang-toggle{
+  position: relative;
   flex: 0 0 auto;
   display: inline-flex; align-items: center; gap: .05rem;
   padding: .16rem;
@@ -348,6 +349,14 @@ a:hover{ color: var(--accent); }
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 .lang-toggle:hover{ border-color: #d9d2c4; box-shadow: 0 2px 6px -2px rgba(38,35,31,.18); }
+/* リンクが横に流れて切れる位置を、うっすら溶かして見せる */
+.lang-toggle::before{
+  content: "";
+  position: absolute; right: 100%; top: -.3rem; bottom: -.3rem;
+  width: 1.15rem;
+  background: linear-gradient(to right, rgba(250,248,242,0), rgba(250,248,242,.95));
+  pointer-events: none;
+}
 .lang-toggle .lang-opt{
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 2.15rem; height: 1.5rem; padding: 0 .32rem;
