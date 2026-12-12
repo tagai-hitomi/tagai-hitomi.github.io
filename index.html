@@ -324,6 +324,58 @@ a:hover{ color: var(--accent); }
 .nav-link:first-child{ padding-left: 0; }
 .nav-link:first-child::after{ left: 0; }
 
+/* ---------- 言語切り替え（JP / EN） ----------
+   ナビの右端に固定して、リンクが横スクロールしても常に押せます。 */
+.nav-bar{ display: flex; align-items: center; gap: .5rem; }
+.nav-inner{ flex: 1 1 auto; min-width: 0; }
+
+.lang-toggle{
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: .05rem;
+  padding: .16rem;
+  margin-block: .45rem;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(38,35,31,.05);
+  font-family: var(--latin);
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  color: var(--ink-faint);
+  cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.lang-toggle:hover{ border-color: #d9d2c4; box-shadow: 0 2px 6px -2px rgba(38,35,31,.18); }
+.lang-toggle .lang-opt{
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 2.15rem; height: 1.5rem; padding: 0 .32rem;
+  border-radius: 999px; line-height: 1;
+  transition: background .18s ease, color .18s ease;
+}
+.lang-toggle .lang-opt[data-on="true"]{ background: var(--accent); color: #fff; }
+
+/* ---------- 英語表示のときの文字組み ---------- */
+html[lang="en"] body{ letter-spacing: .005em; line-height: 1.8; }
+html[lang="en"] .hero-name{ letter-spacing: .015em; }
+html[lang="en"] .hero-name-latin{ letter-spacing: .2em; }
+html[lang="en"] .hero-catch,
+html[lang="en"] .sec-title,
+html[lang="en"] .updates-title,
+html[lang="en"] .work-title,
+html[lang="en"] .podcast-title,
+html[lang="en"] .writing-title,
+html[lang="en"] .office-name{ letter-spacing: .01em; }
+html[lang="en"] .hero-roles{ letter-spacing: .04em; }
+html[lang="en"] .profile-lead{ letter-spacing: .005em; }
+
+/* ギャラリーの説明：英語表示では日本語の語を隠し、英語の語を出します */
+.gallery-cap-en{ display: none; }
+html[lang="en"] .gallery-cap-ja{ display: none; }
+html[lang="en"] .gallery-cap-latin{ display: none; }
+html[lang="en"] .gallery-cap-en{ display: inline; }
+
 /* ---------- 更新情報（Updates） ----------
    ヒーローのすぐ下に置く、サイトの更新履歴。
    新しい行を上に足していくと、いちばん上が最新になります。
@@ -1450,7 +1502,7 @@ a.work:hover{
 </head>
 
 <body>
-<a class="skip-link" href="#main">本文へスキップ</a>
+<a class="skip-link" href="#main" data-i18n="skip">本文へスキップ</a>
 
 <!-- =========================================================
      ヘッダー / 名前とキャッチコピー
@@ -1461,21 +1513,21 @@ a.work:hover{
       <p class="hero-eyebrow">Portfolio — Voice &amp; Stage</p>
 
       <!-- 編集ポイント: 名前・ふりがな・肩書き -->
-      <h1 class="hero-name">互ひとみ<span class="hero-name-latin">Tagai Hitomi</span></h1>
+      <h1 class="hero-name" data-i18n="hero.name">互ひとみ<span class="hero-name-latin">Tagai Hitomi</span></h1>
 
-      <ul class="hero-roles" aria-label="活動分野">
-        <li>ナレーター</li>
-        <li>声優</li>
-        <li>俳優</li>
-        <li>モデル</li>
+      <ul class="hero-roles" aria-label="活動分野" data-i18n-aria="hero.rolesAria">
+        <li data-i18n="hero.role1">ナレーター</li>
+        <li data-i18n="hero.role2">声優</li>
+        <li data-i18n="hero.role3">俳優</li>
+        <li data-i18n="hero.role4">モデル</li>
       </ul>
 
       <!-- 編集ポイント: キャッチコピー -->
-      <p class="hero-catch">作品の味を引き立て、<br>そっと支える。<br>白ご飯系パフォーマーです。</p>
+      <p class="hero-catch" data-i18n="hero.catch">作品の味を引き立て、<br>そっと支える。<br>白ご飯系パフォーマーです。</p>
 
       <div class="hero-actions">
-        <a class="btn btn--primary" href="#samples">ボイスサンプルを聴く<span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="https://osawa-inc.co.jp/women/tagaihitomi/" target="_blank" rel="noopener noreferrer">事務所はこちら<span class="arrow" aria-hidden="true">↗</span></a>
+        <a class="btn btn--primary" href="#samples" data-i18n="hero.btn1">ボイスサンプルを聴く<span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="https://osawa-inc.co.jp/women/tagaihitomi/" target="_blank" rel="noopener noreferrer" data-i18n="hero.btn2">事務所はこちら<span class="arrow" aria-hidden="true">↗</span></a>
       </div>
     </div>
 
@@ -1491,15 +1543,21 @@ a.work:hover{
      編集ポイント: 新しいセクションを増やしたら、
      ここに <a class="nav-link" href="#新しいID">名前</a> を一行足してください。
      ========================================================= -->
-<nav class="nav" aria-label="ページ内メニュー">
-  <div class="wrap nav-inner">
-    <a class="nav-link" href="#profile">プロフィール</a>
-    <a class="nav-link" href="#gallery">ギャラリー</a>
-    <a class="nav-link" href="#works">出演情報</a>
-    <a class="nav-link" href="#samples">ボイスサンプル</a>
-    <a class="nav-link" href="#reading">朗読・ラジオ</a>
-    <a class="nav-link" href="#writing">執筆</a>
-    <a class="nav-link" href="#contact">お問い合わせ</a>
+<nav class="nav" aria-label="ページ内メニュー" data-i18n-aria="nav.aria">
+  <div class="wrap nav-bar">
+    <div class="nav-inner">
+      <a class="nav-link" href="#profile" data-i18n="nav.profile">プロフィール</a>
+      <a class="nav-link" href="#gallery" data-i18n="nav.gallery">ギャラリー</a>
+      <a class="nav-link" href="#works" data-i18n="nav.works">出演情報</a>
+      <a class="nav-link" href="#samples" data-i18n="nav.samples">ボイスサンプル</a>
+      <a class="nav-link" href="#reading" data-i18n="nav.reading">朗読・ラジオ</a>
+      <a class="nav-link" href="#writing" data-i18n="nav.writing">執筆</a>
+      <a class="nav-link" href="#contact" data-i18n="nav.contact">お問い合わせ</a>
+    </div>
+    <button class="lang-toggle" type="button" data-lang-toggle aria-label="英語表示に切り替える" aria-pressed="false">
+      <span class="lang-opt" data-lang-opt="ja" data-on="true">JP</span>
+      <span class="lang-opt" data-lang-opt="en">EN</span>
+    </button>
   </div>
 </nav>
 
@@ -1517,8 +1575,8 @@ a.work:hover{
     <div class="wrap">
       <div class="updates-card">
         <div class="updates-head">
-          <p class="updates-label">Updates</p>
-          <h2 class="updates-title" id="updates-title">更新情報</h2>
+          <p class="updates-label" data-i18n="updates.label">Updates</p>
+          <h2 class="updates-title" id="updates-title" data-i18n="updates.title">更新情報</h2>
         </div>
         <ul class="updates-list">
           <!-- 更新情報追加ポイント: 新しい行を上に追加してください
@@ -1534,35 +1592,35 @@ a.work:hover{
           -->
           <li class="update">
             <time class="update-date" datetime="2026-12-11">2026.12.11</time>
-            <p class="update-text">noteに新しい記事「<a href="https://note.com/tagai_hitomino/n/n609b34a4e8b0" target="_blank" rel="noopener noreferrer">無音の中には無が有る。</a>」を公開しました。</p>
+            <p class="update-text" data-i18n="u.1211">noteに新しい記事「<a href="https://note.com/tagai_hitomino/n/n609b34a4e8b0" target="_blank" rel="noopener noreferrer">無音の中には無が有る。</a>」を公開しました。</p>
           </li>
           <li class="update">
             <time class="update-date" datetime="2026-12-10">2026.12.10</time>
-            <p class="update-text">noteに新しい台本「<a href="https://note.com/tagai_hitomino/n/naaf0f32861d1" target="_blank" rel="noopener noreferrer">【無料公開】ナレーションサンプル台本『坂の上の小さなカフェ』</a>」を公開しました。</p>
+            <p class="update-text" data-i18n="u.1210">noteに新しい台本「<a href="https://note.com/tagai_hitomino/n/naaf0f32861d1" target="_blank" rel="noopener noreferrer">【無料公開】ナレーションサンプル台本『坂の上の小さなカフェ』</a>」を公開しました。</p>
           </li>
           <li class="update">
             <time class="update-date" datetime="2026-12-09">2026.12.09</time>
-            <p class="update-text">noteに新しい記事「<a href="https://note.com/tagai_hitomino/n/n8e46a1bb36f7" target="_blank" rel="noopener noreferrer">50音の外側には自由がある</a>」を公開しました。</p>
+            <p class="update-text" data-i18n="u.1209a">noteに新しい記事「<a href="https://note.com/tagai_hitomino/n/n8e46a1bb36f7" target="_blank" rel="noopener noreferrer">50音の外側には自由がある</a>」を公開しました。</p>
           </li>
           <li class="update">
             <time class="update-date" datetime="2026-12-09">2026.12.09</time>
-            <p class="update-text">『互ひとみのラジオ』に「朗読詩『春宵感懐』中原中也」を公開しました。（<a href="https://www.youtube.com/watch?v=XKip4SDYd4s" target="_blank" rel="noopener noreferrer">YouTube</a> / <a href="https://open.spotify.com/episode/6f8K6bggISybB20dTanHnH" target="_blank" rel="noopener noreferrer">Spotify</a>）</p>
+            <p class="update-text" data-i18n="u.1209b">『互ひとみのラジオ』に「朗読詩『春宵感懐』中原中也」を公開しました。（<a href="https://www.youtube.com/watch?v=XKip4SDYd4s" target="_blank" rel="noopener noreferrer">YouTube</a> / <a href="https://open.spotify.com/episode/6f8K6bggISybB20dTanHnH" target="_blank" rel="noopener noreferrer">Spotify</a>）</p>
           </li>
           <li class="update">
             <time class="update-date" datetime="2026-12-07">2026.12.07</time>
-            <p class="update-text">noteに新しい記事「<a href="https://note.com/tagai_hitomino/n/n15883098d396" target="_blank" rel="noopener noreferrer">スキルと身体を１００出せる場所に行く</a>」を公開しました。</p>
+            <p class="update-text" data-i18n="u.1207">noteに新しい記事「<a href="https://note.com/tagai_hitomino/n/n15883098d396" target="_blank" rel="noopener noreferrer">スキルと身体を１００出せる場所に行く</a>」を公開しました。</p>
           </li>
           <li class="update">
             <time class="update-date" datetime="2026-12-06">2026.12.06</time>
-            <p class="update-text">『互ひとみのラジオ』に「朗読『地獄変』＃13 #14 #15 【見えないものと見ないもの】芥川龍之介」を公開しました。（<a href="https://www.youtube.com/watch?v=0hfloz_JC30" target="_blank" rel="noopener noreferrer">YouTube</a> / <a href="https://open.spotify.com/episode/7nYqkmvAItepDLDw1JqcD4" target="_blank" rel="noopener noreferrer">Spotify</a> / <a href="https://podcasts.apple.com/jp/podcast/%E6%9C%97%E8%AA%AD-%E5%9C%B0%E7%8D%84%E5%A4%89-13-14-15-%E8%A6%8B%E3%81%88%E3%81%AA%E3%81%84%E3%82%82%E3%81%AE%E3%81%A8%E8%A6%8B%E3%81%AA%E3%81%84%E3%82%82%E3%81%AE-%E8%8A%A5%E5%B7%9D%E9%BE%8D%E4%B9%8B%E4%BB%8B/id1715274296?i=1000805989564&uo=4" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>）</p>
+            <p class="update-text" data-i18n="u.1206">『互ひとみのラジオ』に「朗読『地獄変』＃13 #14 #15 【見えないものと見ないもの】芥川龍之介」を公開しました。（<a href="https://www.youtube.com/watch?v=0hfloz_JC30" target="_blank" rel="noopener noreferrer">YouTube</a> / <a href="https://open.spotify.com/episode/7nYqkmvAItepDLDw1JqcD4" target="_blank" rel="noopener noreferrer">Spotify</a> / <a href="https://podcasts.apple.com/jp/podcast/%E6%9C%97%E8%AA%AD-%E5%9C%B0%E7%8D%84%E5%A4%89-13-14-15-%E8%A6%8B%E3%81%88%E3%81%AA%E3%81%84%E3%82%82%E3%81%AE%E3%81%A8%E8%A6%8B%E3%81%AA%E3%81%84%E3%82%82%E3%81%AE-%E8%8A%A5%E5%B7%9D%E9%BE%8D%E4%B9%8B%E4%BB%8B/id1715274296?i=1000805989564&uo=4" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>）</p>
           </li>
           <li class="update">
             <time class="update-date" datetime="2026-12-05">2026.12.05</time>
-            <p class="update-text">note『ボイスサンプル台本集』に新しい無料台本<a href="https://note.com/tagai_hitomino/n/nb0480e782384" target="_blank" rel="noopener noreferrer">「最後のカフェ」</a>を追加しました。</p>
+            <p class="update-text" data-i18n="u.1205">note『ボイスサンプル台本集』に新しい無料台本<a href="https://note.com/tagai_hitomino/n/nb0480e782384" target="_blank" rel="noopener noreferrer">「最後のカフェ」</a>を追加しました。</p>
           </li>
           <li class="update">
             <time class="update-date" datetime="2026-11-22">2026.11.22</time>
-            <p class="update-text">ポートフォリオサイトを公開しました。</p>
+            <p class="update-text" data-i18n="u.1122">ポートフォリオサイトを公開しました。</p>
           </li>
         </ul>
       </div>
@@ -1576,21 +1634,21 @@ a.work:hover{
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-label">01 — Profile</p>
-        <h2 class="sec-title" id="profile-title">プロフィール</h2>
+        <h2 class="sec-title" id="profile-title" data-i18n="profile.title">プロフィール</h2>
       </div>
 
       <div class="profile">
         <div class="profile-body">
           <!-- 編集ポイント: 自己紹介文。段落を増やすときは <p> を追加（すべて同じ明朝体で表示されます） -->
-          <p class="profile-lead">作品と観客の距離を縮める自然な声質と繊細な芝居で、広告やエンタメなど様々なジャンルのナレーションや声優を担当、俳優としても活動している。</p>
+          <p class="profile-lead" data-i18n="profile.lead">作品と観客の距離を縮める自然な声質と繊細な芝居で、広告やエンタメなど様々なジャンルのナレーションや声優を担当、俳優としても活動している。</p>
         </div>
 
         <!-- 編集ポイント: プロフィールの箇条書き（出身・身長など） -->
         <dl class="facts">
-          <div><dt>出身</dt><dd>東京都</dd></div>
-          <div><dt>身長</dt><dd>166.5cm</dd></div>
-          <div><dt>特技</dt><dd><ul class="fact-list"><li>歌</li><li>フラメンコ（バイレ）</li><li>カスタネット</li></ul></dd></div>
-          <div><dt>経歴</dt><dd>TV・ラジオ・WEBCM、映画・ドラマ・アニメ予告、企業VP、プラネタリウム作品など出演多数</dd></div>
+          <div><dt data-i18n="profile.origin.dt">出身</dt><dd data-i18n="profile.origin.dd">東京都</dd></div>
+          <div><dt data-i18n="profile.height.dt">身長</dt><dd data-i18n="profile.height.dd">166.5cm</dd></div>
+          <div><dt data-i18n="profile.skills.dt">特技</dt><dd><ul class="fact-list"><li data-i18n="profile.skill1">歌</li><li data-i18n="profile.skill2">フラメンコ（バイレ）</li><li data-i18n="profile.skill3">カスタネット</li></ul></dd></div>
+          <div><dt data-i18n="profile.credits.dt">経歴</dt><dd data-i18n="profile.credits.dd">TV・ラジオ・WEBCM、映画・ドラマ・アニメ予告、企業VP、プラネタリウム作品など出演多数</dd></div>
         </dl>
       </div>
     </div>
@@ -1615,38 +1673,38 @@ a.work:hover{
     <div class="wrap">
       <div class="sec-head sec-head--row">
         <p class="sec-label">02 — Photo</p>
-        <h2 class="sec-title" id="gallery-title">ギャラリー</h2>
+        <h2 class="sec-title" id="gallery-title" data-i18n="gallery.title">ギャラリー</h2>
         <div class="gallery-ctrl" hidden>
-          <button class="gallery-btn" type="button" data-gallery-prev aria-label="前の写真へスクロール" aria-controls="gallery-track">
+          <button class="gallery-btn" type="button" data-gallery-prev aria-label="前の写真へスクロール" aria-controls="gallery-track" data-i18n-aria="gallery.prevAria">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
           </button>
-          <button class="gallery-btn" type="button" data-gallery-next aria-label="次の写真へスクロール" aria-controls="gallery-track">
+          <button class="gallery-btn" type="button" data-gallery-next aria-label="次の写真へスクロール" aria-controls="gallery-track" data-i18n-aria="gallery.nextAria">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
           </button>
         </div>
-        <p class="sec-lead">写真を選ぶと大きく表示されます。</p>
+        <p class="sec-lead" data-i18n="gallery.lead">写真を選ぶと大きく表示されます。</p>
       </div>
 
-      <ul class="gallery" id="gallery-track" tabindex="0" aria-label="写真ギャラリー（左右にスクロールできます）">
+      <ul class="gallery" id="gallery-track" tabindex="0" aria-label="写真ギャラリー（左右にスクロールできます）" data-i18n-aria="gallery.trackAria">
         <!-- 写真追加ポイント 1 -->
         <li class="gallery-item">
           <figure class="gallery-fig">
-            <button class="gallery-open" type="button" data-caption="Portrait｜ポートレート" aria-label="ポートレートを拡大して見る">
+            <button class="gallery-open" type="button" data-caption="Portrait｜ポートレート" data-caption-en="Portrait" aria-label="ポートレートを拡大して見る" data-i18n-aria="gallery.open1Aria">
               <img src="images/portrait-waist.jpg" alt="白いシャツ姿の互ひとみのポートレート" width="1100" height="1650" loading="lazy" decoding="async">
               <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg></span>
             </button>
-            <figcaption class="gallery-cap"><span class="gallery-cap-latin">Portrait</span>ポートレート</figcaption>
+            <figcaption class="gallery-cap"><span class="gallery-cap-latin">Portrait</span><span class="gallery-cap-ja">ポートレート</span><span class="gallery-cap-en">Portrait</span></figcaption>
           </figure>
         </li>
 
         <!-- 写真追加ポイント 2 -->
         <li class="gallery-item">
           <figure class="gallery-fig">
-            <button class="gallery-open gallery-open--stage" type="button" data-caption="Flamenco｜フラメンコ・バイレ" aria-label="フラメンコの舞台写真を拡大して見る">
+            <button class="gallery-open gallery-open--stage" type="button" data-caption="Flamenco｜フラメンコ・バイレ" data-caption-en="Flamenco — Baile &amp; Castanets" aria-label="フラメンコの舞台写真を拡大して見る" data-i18n-aria="gallery.open2Aria">
               <img src="images/flamenco.jpg" alt="赤い水玉のドレスとカスタネットで踊るフラメンコの舞台写真" width="1100" height="1656" loading="lazy" decoding="async">
               <span class="gallery-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M8 10.5h5M10.5 8v5"/></svg></span>
             </button>
-            <figcaption class="gallery-cap"><span class="gallery-cap-latin">Flamenco</span>フラメンコ・バイレ／カスタネット</figcaption>
+            <figcaption class="gallery-cap"><span class="gallery-cap-latin">Flamenco</span><span class="gallery-cap-ja">フラメンコ・バイレ／カスタネット</span><span class="gallery-cap-en">Flamenco — Baile &amp; Castanets</span></figcaption>
           </figure>
         </li>
       </ul>
@@ -1662,7 +1720,7 @@ a.work:hover{
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-label">03 — Credits</p>
-        <h2 class="sec-title" id="works-title">出演情報</h2>
+        <h2 class="sec-title" id="works-title" data-i18n="works.title">出演情報</h2>
       </div>
 
       <div class="works">
@@ -1674,9 +1732,9 @@ a.work:hover{
           </div>
           <div class="work-body">
             <p class="work-date">2026.10.07 — 10.12</p>
-            <h3 class="work-title">『光の檻』</h3>
-            <p class="work-meta">舞台／遊空間がざびぃ</p>
-            <p class="work-go">公演詳細を見る <span aria-hidden="true">↗</span></p>
+            <h3 class="work-title" data-i18n="works.w1.title">『光の檻』</h3>
+            <p class="work-meta" data-i18n="works.w1.meta">舞台／遊空間がざびぃ</p>
+            <p class="work-go" data-i18n="works.w1.go">公演詳細を見る <span aria-hidden="true">↗</span></p>
           </div>
         </a>
 
@@ -1690,9 +1748,9 @@ a.work:hover{
             <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg></span>
           </span>
           <div class="work-body">
-            <h3 class="work-title">『BELLA GAIA』〜美しい地球のシンフォニー〜</h3>
-            <p class="work-meta">プラネタリウム</p>
-            <p class="work-go">YouTubeで見る <span aria-hidden="true">↗</span></p>
+            <h3 class="work-title" data-i18n="works.w2.title">『BELLA GAIA』〜美しい地球のシンフォニー〜</h3>
+            <p class="work-meta" data-i18n="works.w2.meta">プラネタリウム</p>
+            <p class="work-go" data-i18n="works.w2.go">YouTubeで見る <span aria-hidden="true">↗</span></p>
           </div>
         </a>
 
@@ -1715,7 +1773,7 @@ a.work:hover{
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-label">04 — Voice Samples</p>
-        <h2 class="sec-title" id="samples-title">ボイスサンプル</h2>
+        <h2 class="sec-title" id="samples-title" data-i18n="samples.title">ボイスサンプル</h2>
       </div>
 
       <ul class="samples" id="sample-list">
@@ -1727,7 +1785,7 @@ a.work:hover{
             </button>
             <div class="sample-main">
               <div class="sample-head">
-                <span class="sample-title">セリフ 1</span>
+                <span class="sample-title" data-i18n="s.t1">セリフ 1</span>
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:24</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="24" value="0" step="0.1" aria-label="セリフ 1の再生位置">
@@ -1743,7 +1801,7 @@ a.work:hover{
             </button>
             <div class="sample-main">
               <div class="sample-head">
-                <span class="sample-title">セリフ 2</span>
+                <span class="sample-title" data-i18n="s.t2">セリフ 2</span>
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:24</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="24" value="0" step="0.1" aria-label="セリフ 2の再生位置">
@@ -1759,7 +1817,7 @@ a.work:hover{
             </button>
             <div class="sample-main">
               <div class="sample-head">
-                <span class="sample-title">セリフ 3</span>
+                <span class="sample-title" data-i18n="s.t3">セリフ 3</span>
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:29</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="29" value="0" step="0.1" aria-label="セリフ 3の再生位置">
@@ -1776,7 +1834,7 @@ a.work:hover{
             </button>
             <div class="sample-main">
               <div class="sample-head">
-                <span class="sample-title">ナレーション 1</span>
+                <span class="sample-title" data-i18n="s.t4">ナレーション 1</span>
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:44</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="44" value="0" step="0.1" aria-label="ナレーション 1の再生位置">
@@ -1792,7 +1850,7 @@ a.work:hover{
             </button>
             <div class="sample-main">
               <div class="sample-head">
-                <span class="sample-title">ナレーション 2</span>
+                <span class="sample-title" data-i18n="s.t5">ナレーション 2</span>
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:32</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="32" value="0" step="0.1" aria-label="ナレーション 2の再生位置">
@@ -1808,7 +1866,7 @@ a.work:hover{
             </button>
             <div class="sample-main">
               <div class="sample-head">
-                <span class="sample-title">ナレーション 3</span>
+                <span class="sample-title" data-i18n="s.t6">ナレーション 3</span>
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:28</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="28" value="0" step="0.1" aria-label="ナレーション 3の再生位置">
@@ -1824,7 +1882,7 @@ a.work:hover{
             </button>
             <div class="sample-main">
               <div class="sample-head">
-                <span class="sample-title">ナレーション 4</span>
+                <span class="sample-title" data-i18n="s.t7">ナレーション 4</span>
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">0:23</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="23" value="0" step="0.1" aria-label="ナレーション 4の再生位置">
@@ -1841,7 +1899,7 @@ a.work:hover{
             </button>
             <div class="sample-main">
               <div class="sample-head">
-                <span class="sample-title">予告</span>
+                <span class="sample-title" data-i18n="s.t8">予告</span>
                 <span class="sample-time" aria-hidden="true"><span class="sample-cur">0:00</span> / <span class="sample-dur">1:49</span></span>
               </div>
               <input class="sample-seek" type="range" min="0" max="109" value="0" step="0.1" aria-label="予告の再生位置">
@@ -1856,7 +1914,7 @@ a.work:hover{
           .sample audio{ display: block; width: 100%; margin-top: .55rem; }
           .sample-play, .sample-seek{ display: none; }
         </style>
-        <p class="sample-note">※ お使いの環境ではページ内の再生に JavaScript を使っています。上のプレーヤーから再生できます。</p>
+        <p class="sample-note" data-i18n="samples.noscript">※ お使いの環境ではページ内の再生に JavaScript を使っています。上のプレーヤーから再生できます。</p>
       </noscript>
     </div>
   </section>
@@ -1871,8 +1929,8 @@ a.work:hover{
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-label">05 — Reading &amp; Radio</p>
-        <h2 class="sec-title" id="reading-title">朗読・ラジオ</h2>
-        <p class="sec-lead">YouTube と Podcast で、朗読番組『互ひとみのラジオ』を配信しています。</p>
+        <h2 class="sec-title" id="reading-title" data-i18n="reading.title">朗読・ラジオ</h2>
+        <p class="sec-lead" data-i18n="reading.lead">YouTube と Podcast で、朗読番組『互ひとみのラジオ』を配信しています。</p>
       </div>
 
       <div class="reading">
@@ -1880,11 +1938,11 @@ a.work:hover{
           <span class="podcast-cover">
             <img src="images/radio-cover.jpg" alt="" width="480" height="480" loading="lazy" decoding="async">
           </span>
-          <h3 class="podcast-title">互ひとみのラジオ</h3>
+          <h3 class="podcast-title" data-i18n="reading.podcast">互ひとみのラジオ</h3>
           <div class="podcast-links">
             <a class="btn" href="https://open.spotify.com/show/3dOkFTC8z5giLKTqwhocwd?si=fU7F88TdTLeHSJE7prOH7g" target="_blank" rel="noopener noreferrer">Spotify<span class="arrow" aria-hidden="true">↗</span></a>
             <a class="btn" href="https://podcasts.apple.com/jp/podcast/互ひとみのラジオ/id1715274296" target="_blank" rel="noopener noreferrer">Apple Podcasts<span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="btn" href="https://youtube.com/@tagai_hitomi" target="_blank" rel="noopener noreferrer">YouTube チャンネル<span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn" href="https://youtube.com/@tagai_hitomi" target="_blank" rel="noopener noreferrer" data-i18n="reading.yt">YouTube チャンネル<span class="arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -1898,7 +1956,7 @@ a.work:hover{
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-label">06 — Writing</p>
-        <h2 class="sec-title" id="writing-title">執筆</h2>
+        <h2 class="sec-title" id="writing-title" data-i18n="writing.title">執筆</h2>
       </div>
 
       <!-- 編集ポイント: 連載や記事を増やすときは、このブロックをコピー。
@@ -1912,46 +1970,46 @@ a.work:hover{
                  onerror="this.classList.add('is-broken');this.removeAttribute('src')">
           </span>
           <div class="writing-body">
-            <span class="writing-kicker">note — 有料マガジン</span>
-            <h3 class="writing-title">ボイスサンプル台本集</h3>
-            <p class="writing-desc">30〜60秒のボイスサンプル用台本をまとめたマガジン。セリフとナレーション、性別を問わず使えます。詳細は利用規約をご確認ください。</p>
-            <span class="writing-go">マガジンを読む <span aria-hidden="true">↗</span></span>
+            <span class="writing-kicker" data-i18n="writing.kicker">note — 有料マガジン</span>
+            <h3 class="writing-title" data-i18n="writing.mname">ボイスサンプル台本集</h3>
+            <p class="writing-desc" data-i18n="writing.desc">30〜60秒のボイスサンプル用台本をまとめたマガジン。セリフとナレーション、性別を問わず使えます。詳細は利用規約をご確認ください。</p>
+            <span class="writing-go" data-i18n="writing.go">マガジンを読む <span aria-hidden="true">↗</span></span>
           </div>
         </a>
 
         <details class="writing-samples">
           <summary>
-            <span class="writing-samples-label">無料サンプルを見る（5本）</span>
+            <span class="writing-samples-label" data-i18n="writing.summary">無料サンプルを見る（5本）</span>
             <span class="writing-samples-mark" aria-hidden="true"></span>
           </summary>
           <ul class="writing-samples-list">
             <li>
               <a href="https://note.com/tagai_hitomino/n/n44919df12202" target="_blank" rel="noopener noreferrer">
-                <span class="writing-samples-name">ボイスサンプル台本『戦禍の友情』</span>
+                <span class="writing-samples-name" data-i18n="writing.s1">ボイスサンプル台本『戦禍の友情』</span>
                 <span class="writing-samples-ext" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
               <a href="https://note.com/tagai_hitomino/n/nb0480e782384" target="_blank" rel="noopener noreferrer">
-                <span class="writing-samples-name">ボイスサンプル台本『最後のカフェ』</span>
+                <span class="writing-samples-name" data-i18n="writing.s2">ボイスサンプル台本『最後のカフェ』</span>
                 <span class="writing-samples-ext" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
               <a href="https://note.com/tagai_hitomino/n/n9059a8be7faf" target="_blank" rel="noopener noreferrer">
-                <span class="writing-samples-name">ナレーションサンプル台本『初めてのデート』音声広告</span>
+                <span class="writing-samples-name" data-i18n="writing.s3">ナレーションサンプル台本『初めてのデート』音声広告</span>
                 <span class="writing-samples-ext" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
               <a href="https://note.com/tagai_hitomino/n/nc567663abb45" target="_blank" rel="noopener noreferrer">
-                <span class="writing-samples-name">ナレーションサンプル台本『スタイリッシュなファッション番組』</span>
+                <span class="writing-samples-name" data-i18n="writing.s4">ナレーションサンプル台本『スタイリッシュなファッション番組』</span>
                 <span class="writing-samples-ext" aria-hidden="true">↗</span>
               </a>
             </li>
             <li>
               <a href="https://note.com/tagai_hitomino/n/naaf0f32861d1" target="_blank" rel="noopener noreferrer">
-                <span class="writing-samples-name">ナレーションサンプル台本『坂の上の小さなカフェ』</span>
+                <span class="writing-samples-name" data-i18n="writing.s5">ナレーションサンプル台本『坂の上の小さなカフェ』</span>
                 <span class="writing-samples-ext" aria-hidden="true">↗</span>
               </a>
             </li>
@@ -1968,15 +2026,15 @@ a.work:hover{
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-label">07 — Contact</p>
-        <h2 class="sec-title" id="contact-title">お問い合わせ・SNS</h2>
-        <p class="sec-lead">お仕事のご依頼・ご相談は、所属事務所までお願いいたします。</p>
+        <h2 class="sec-title" id="contact-title" data-i18n="contact.title">お問い合わせ・SNS</h2>
+        <p class="sec-lead" data-i18n="contact.lead">お仕事のご依頼・ご相談は、所属事務所までお願いいたします。</p>
       </div>
 
       <div class="contact">
         <div class="office">
           <span class="office-label">Agency</span>
-          <h3 class="office-name">大沢事務所</h3>
-          <a class="btn" href="https://osawa-inc.co.jp/women/tagaihitomi/" target="_blank" rel="noopener noreferrer">事務所公式ページ<span class="arrow" aria-hidden="true">↗</span></a>
+          <h3 class="office-name" data-i18n="contact.office">大沢事務所</h3>
+          <a class="btn" href="https://osawa-inc.co.jp/women/tagaihitomi/" target="_blank" rel="noopener noreferrer" data-i18n="contact.officeBtn">事務所公式ページ<span class="arrow" aria-hidden="true">↗</span></a>
         </div>
 
         <div>
@@ -1985,27 +2043,27 @@ a.work:hover{
           <div class="sns">
             <a href="https://twitter.com/tagai_hitomi" target="_blank" rel="noopener noreferrer">
               <svg class="sns-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-              <span class="sns-text"><span class="sns-name">X</span><span class="sns-desc">出演情報</span></span>
+              <span class="sns-text"><span class="sns-name">X</span><span class="sns-desc" data-i18n="contact.x">出演情報</span></span>
               <span class="sns-arrow" aria-hidden="true">↗</span>
             </a>
             <a href="https://bsky.app/profile/tagaihitomi.bsky.social" target="_blank" rel="noopener noreferrer">
               <svg class="sns-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>
-              <span class="sns-text"><span class="sns-name">Bluesky</span><span class="sns-desc">日常</span></span>
+              <span class="sns-text"><span class="sns-name">Bluesky</span><span class="sns-desc" data-i18n="contact.bsky">日常</span></span>
               <span class="sns-arrow" aria-hidden="true">↗</span>
             </a>
             <a href="https://www.instagram.com/tagai_hitomi/" target="_blank" rel="noopener noreferrer">
               <svg class="sns-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
-              <span class="sns-text"><span class="sns-name">Instagram</span><span class="sns-desc">読書と旅行</span></span>
+              <span class="sns-text"><span class="sns-name">Instagram</span><span class="sns-desc" data-i18n="contact.ig">読書と旅行</span></span>
               <span class="sns-arrow" aria-hidden="true">↗</span>
             </a>
             <a href="https://note.com/tagai_hitomino" target="_blank" rel="noopener noreferrer">
               <svg class="sns-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.9 2.7h8.1c3.3 0 6 2.6 6 5.9v12.7h-4.6V9.1c0-.9-.7-1.6-1.6-1.6H9.5v13.8H4.9Z"/></svg>
-              <span class="sns-text"><span class="sns-name">note</span><span class="sns-desc">エッセイ</span></span>
+              <span class="sns-text"><span class="sns-name">note</span><span class="sns-desc" data-i18n="contact.note">エッセイ</span></span>
               <span class="sns-arrow" aria-hidden="true">↗</span>
             </a>
             <a href="https://www.threads.net/@tagai_hitomi?igshid=NTc4MTIwNjQ2YQ==" target="_blank" rel="noopener noreferrer">
               <svg class="sns-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>
-              <span class="sns-text"><span class="sns-name">Threads</span><span class="sns-desc">Instagramとnoteの裏話</span></span>
+              <span class="sns-text"><span class="sns-name">Threads</span><span class="sns-desc" data-i18n="contact.threads">Instagramとnoteの裏話</span></span>
               <span class="sns-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
@@ -2036,7 +2094,7 @@ a.work:hover{
 
 <footer class="foot">
   <div class="wrap foot-inner">
-    <p class="foot-name">互ひとみ</p>
+    <p class="foot-name" data-i18n="foot.name">互ひとみ</p>
     <p class="foot-note">© 2026 Tagai Hitomi</p>
   </div>
 </footer>
@@ -2045,23 +2103,251 @@ a.work:hover{
      写真の拡大表示（ギャラリー用）
      JavaScript が無効なときは開かないので、レイアウトには影響しません。
      ========================================================= -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="写真の拡大表示" hidden>
-  <button class="lightbox-btn lightbox-close" type="button" aria-label="閉じる">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="写真の拡大表示" data-i18n-aria="lightbox.aria" hidden>
+  <button class="lightbox-btn lightbox-close" type="button" aria-label="閉じる" data-i18n-aria="lightbox.close">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <button class="lightbox-btn lightbox-nav lightbox-prev" type="button" aria-label="前の写真">
+  <button class="lightbox-btn lightbox-nav lightbox-prev" type="button" aria-label="前の写真" data-i18n-aria="lightbox.prev">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
   </button>
   <figure class="lightbox-figure">
     <img id="lightbox-img" alt="">
     <figcaption class="lightbox-cap" id="lightbox-caption"></figcaption>
   </figure>
-  <button class="lightbox-btn lightbox-nav lightbox-next" type="button" aria-label="次の写真">
+  <button class="lightbox-btn lightbox-nav lightbox-next" type="button" aria-label="次の写真" data-i18n-aria="lightbox.next">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
   </button>
 </div>
 
 <script>
+/* =========================================================
+   表示言語の切り替え（JP / EN）
+   ---------------------------------------------------------
+   ・ナビ右端の「JP / EN」ボタンで、ページの言葉を切り替えます。
+   ・最初は日本語で表示します。URL のうしろに ?lang=en を付けると英語で開きます。
+   ・JavaScript が無効なときは日本語のまま表示されます（レイアウトは変わりません）。
+   ・英語の文言を直したいときは、下の EN の各行を書き換えてください。
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var EN = {
+    /* --- ヒーロー --- */
+    "skip": 'Skip to content',
+    "hero.name": 'Hitomi Tagai<span class="hero-name-latin">互ひとみ</span>',
+    "hero.rolesAria": 'Roles',
+    "hero.role1": 'Narrator',
+    "hero.role2": 'Voice Actor',
+    "hero.role3": 'Actor',
+    "hero.role4": 'Model',
+    "hero.catch": 'Bringing out the flavour of every work,<br>quietly supporting it.<br>A “white-rice” style performer.',
+    "hero.btn1": 'Listen to Voice Samples<span class="arrow" aria-hidden="true">→</span>',
+    "hero.btn2": 'Agency Profile<span class="arrow" aria-hidden="true">↗</span>',
+
+    /* --- 追従ナビ --- */
+    "nav.aria": 'Page sections',
+    "nav.profile": 'Profile',
+    "nav.gallery": 'Gallery',
+    "nav.works": 'Credits',
+    "nav.samples": 'Voice Samples',
+    "nav.reading": 'Reading & Radio',
+    "nav.writing": 'Writing',
+    "nav.contact": 'Contact',
+
+    /* --- 更新情報 --- */
+    "updates.label": 'Latest',
+    "updates.title": 'Updates',
+    "u.1211": 'New article on note: <a href="https://note.com/tagai_hitomino/n/n609b34a4e8b0" target="_blank" rel="noopener noreferrer">“There Is Nothing in Silence”</a>.',
+    "u.1210": 'New free script on note: <a href="https://note.com/tagai_hitomino/n/naaf0f32861d1" target="_blank" rel="noopener noreferrer">Narration Sample Script “A Little Café on the Hill”</a>.',
+    "u.1209a": 'New article on note: <a href="https://note.com/tagai_hitomino/n/n8e46a1bb36f7" target="_blank" rel="noopener noreferrer">“Freedom Lies Beyond the 50 Sounds”</a>.',
+    "u.1209b": 'New on “Hitomi Tagai’s Radio”: a poem reading, “Shunshō Kankai” (Reflections on a Spring Evening) by Chūya Nakahara. (<a href="https://www.youtube.com/watch?v=XKip4SDYd4s" target="_blank" rel="noopener noreferrer">YouTube</a> / <a href="https://open.spotify.com/episode/6f8K6bggISybB20dTanHnH" target="_blank" rel="noopener noreferrer">Spotify</a>)',
+    "u.1207": 'New article on note: <a href="https://note.com/tagai_hitomino/n/n15883098d396" target="_blank" rel="noopener noreferrer">“Going Where I Can Give 100% of My Skills and Body”</a>.',
+    "u.1206": 'New on “Hitomi Tagai’s Radio”: a reading of “Hell Screen” #13–15 — “Things Unseen, Things Unlooked At” by Ryūnosuke Akutagawa. (<a href="https://www.youtube.com/watch?v=0hfloz_JC30" target="_blank" rel="noopener noreferrer">YouTube</a> / <a href="https://open.spotify.com/episode/7nYqkmvAItepDLDw1JqcD4" target="_blank" rel="noopener noreferrer">Spotify</a> / <a href="https://podcasts.apple.com/jp/podcast/%E6%9C%97%E8%AA%AD-%E5%9C%B0%E7%8D%84%E5%A4%89-13-14-15-%E8%A6%8B%E3%81%88%E3%81%AA%E3%81%84%E3%82%82%E3%81%AE%E3%81%A8%E8%A6%8B%E3%81%AA%E3%81%84%E3%82%82%E3%81%AE-%E8%8A%A5%E5%B7%9D%E9%BE%8D%E4%B9%8B%E4%BB%8B/id1715274296?i=1000805989564&uo=4" target="_blank" rel="noopener noreferrer">Apple Podcasts</a>)',
+    "u.1205": 'Added a new free script, <a href="https://note.com/tagai_hitomino/n/nb0480e782384" target="_blank" rel="noopener noreferrer">“The Last Café”</a>, to the note magazine “Voice Sample Scripts”.',
+    "u.1122": 'The portfolio site is now live.',
+
+    /* --- 01 プロフィール --- */
+    "profile.title": 'Profile',
+    "profile.lead": 'With a natural voice and delicate acting that bring audiences closer to the story, she works across commercials, entertainment narration, voice acting, and stage.',
+    "profile.origin.dt": 'Origin',
+    "profile.origin.dd": 'Tokyo, Japan',
+    "profile.height.dt": 'Height',
+    "profile.height.dd": '166.5 cm',
+    "profile.skills.dt": 'Skills',
+    "profile.skill1": 'Singing',
+    "profile.skill2": 'Flamenco (Baile)',
+    "profile.skill3": 'Castanets',
+    "profile.credits.dt": 'Credits',
+    "profile.credits.dd": 'TV, radio & web commercials, film, drama & anime trailers, corporate videos, planetarium works, and more.',
+
+    /* --- 02 ギャラリー --- */
+    "gallery.title": 'Gallery',
+    "gallery.lead": 'Tap a photo to enlarge.',
+    "gallery.trackAria": 'Photo gallery (scrolls sideways)',
+    "gallery.prevAria": 'Scroll to previous photo',
+    "gallery.nextAria": 'Scroll to next photo',
+    "gallery.open1Aria": 'View the portrait larger',
+    "gallery.open2Aria": 'View the flamenco stage photo larger',
+
+    /* --- 03 出演情報 --- */
+    "works.title": 'Selected Credits',
+    "works.w1.title": '“Hikari no Ori” (The Cage of Light)',
+    "works.w1.meta": 'Stage / Yukukan Gazaby',
+    "works.w1.go": 'View Details <span aria-hidden="true">↗</span>',
+    "works.w2.title": '“BELLA GAIA” — A Symphony of Our Beautiful Earth',
+    "works.w2.meta": 'Planetarium',
+    "works.w2.go": 'Watch on YouTube <span aria-hidden="true">↗</span>',
+
+    /* --- 04 ボイスサンプル --- */
+    "samples.title": 'Voice Samples',
+    "samples.noscript": 'In this environment, in-page playback uses JavaScript. You can play from the player above.',
+    "s.t1": 'Dialogue 1',
+    "s.t2": 'Dialogue 2',
+    "s.t3": 'Dialogue 3',
+    "s.t4": 'Narration 1',
+    "s.t5": 'Narration 2',
+    "s.t6": 'Narration 3',
+    "s.t7": 'Narration 4',
+    "s.t8": 'Trailer',
+
+    /* --- 05 朗読・ラジオ --- */
+    "reading.title": 'Reading & Radio',
+    "reading.lead": 'Sharing reading programmes on YouTube and Podcast: “Hitomi Tagai’s Radio”.',
+    "reading.podcast": 'Hitomi Tagai’s Radio',
+    "reading.yt": 'YouTube Channel<span class="arrow" aria-hidden="true">↗</span>',
+
+    /* --- 06 執筆 --- */
+    "writing.title": 'Writing',
+    "writing.kicker": 'note — Paid Magazine',
+    "writing.mname": 'Voice Sample Scripts',
+    "writing.desc": 'A collection of 30–60 sec scripts for voice samples. Suitable for both dialogue and narration, any gender. Please check the terms of use for details.',
+    "writing.go": 'Read Magazine <span aria-hidden="true">↗</span>',
+    "writing.summary": 'View Free Samples (5)',
+    "writing.s1": 'Dialogue Script “Friendship in War”',
+    "writing.s2": 'Dialogue Script “The Last Café”',
+    "writing.s3": 'Narration Script “A First Date” (audio ad)',
+    "writing.s4": 'Narration Script “A Stylish Fashion Programme”',
+    "writing.s5": 'Narration Script “A Little Café on the Hill”',
+
+    /* --- 07 お問い合わせ・SNS --- */
+    "contact.title": 'Contact & Social',
+    "contact.lead": 'For work enquiries, please contact my agency.',
+    "contact.office": 'Osawa Office',
+    "contact.officeBtn": 'Agency Official Site<span class="arrow" aria-hidden="true">↗</span>',
+    "contact.x": 'Credits & News',
+    "contact.bsky": 'Daily Life',
+    "contact.ig": 'Books & Travel',
+    "contact.note": 'Essays',
+    "contact.threads": 'Behind the scenes of Instagram & note',
+
+    /* --- フッター・写真の拡大表示 --- */
+    "foot.name": 'Hitomi Tagai',
+    "lightbox.aria": 'Enlarged photo',
+    "lightbox.close": 'Close',
+    "lightbox.prev": 'Previous photo',
+    "lightbox.next": 'Next photo'
+  };
+
+  var TITLE_EN = 'Hitomi Tagai | Narrator, Voice Actor, Actor, Model';
+  var DESC_EN = 'Portfolio of Hitomi Tagai — narrator, voice actor, actor and model. Bringing out the flavour of every work, quietly supporting it. A “white-rice” style performer. Voice samples, readings, credits and writing.';
+
+  var html = document.documentElement;
+  var toggle = document.querySelector('[data-lang-toggle]');
+  var optJa = toggle ? toggle.querySelector('[data-lang-opt="ja"]') : null;
+  var optEn = toggle ? toggle.querySelector('[data-lang-opt="en"]') : null;
+
+  var textNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+  var jaHtml = textNodes.map(function (node) { return node.innerHTML; });
+
+  var ariaNodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n-aria]'));
+  var jaAria = ariaNodes.map(function (node) { return node.getAttribute('aria-label') || ''; });
+
+  var titleJa = document.title;
+  var descEl = document.querySelector('meta[name="description"]');
+  var descJa = descEl ? descEl.getAttribute('content') : '';
+
+  function current() {
+    return html.lang === 'en' ? 'en' : 'ja';
+  }
+
+  function syncUrl(lang) {
+    try {
+      var url = new URL(window.location.href);
+      if (lang === 'en') {
+        url.searchParams.set('lang', 'en');
+      } else {
+        url.searchParams.delete('lang');
+      }
+      window.history.replaceState(null, '', url.href);
+    } catch (e) {}
+  }
+
+  function apply(lang, remember) {
+    html.lang = lang;
+
+    textNodes.forEach(function (node, i) {
+      var key = node.getAttribute('data-i18n');
+      if (lang === 'en' && EN[key] != null) {
+        node.innerHTML = EN[key];
+      } else {
+        node.innerHTML = jaHtml[i];
+      }
+    });
+
+    ariaNodes.forEach(function (node, i) {
+      var key = node.getAttribute('data-i18n-aria');
+      if (lang === 'en' && EN[key] != null) {
+        node.setAttribute('aria-label', EN[key]);
+      } else {
+        node.setAttribute('aria-label', jaAria[i]);
+      }
+    });
+
+    document.title = lang === 'en' ? TITLE_EN : titleJa;
+    if (descEl) {
+      descEl.setAttribute('content', lang === 'en' ? DESC_EN : descJa);
+    }
+
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+      toggle.setAttribute('aria-label', lang === 'en' ? '日本語表示に切り替える' : '英語表示に切り替える');
+    }
+    if (optJa) { optJa.setAttribute('data-on', lang === 'ja' ? 'true' : 'false'); }
+    if (optEn) { optEn.setAttribute('data-on', lang === 'en' ? 'true' : 'false'); }
+
+    if (remember) { syncUrl(lang); }
+
+    var event;
+    try {
+      event = new CustomEvent('langchange', { detail: { lang: lang } });
+    } catch (e) {
+      event = document.createEvent('CustomEvent');
+      event.initCustomEvent('langchange', false, false, { lang: lang });
+    }
+    document.dispatchEvent(event);
+  }
+
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      apply(current() === 'en' ? 'ja' : 'en', true);
+    });
+  }
+
+  var start = 'ja';
+  try {
+    if (new URLSearchParams(window.location.search).get('lang') === 'en') {
+      start = 'en';
+    }
+  } catch (e) {}
+
+  // 万一ここで不具合が出ても、下のナビ・ギャラリー・プレーヤーは動くようにしておく
+  try {
+    apply(start, false);
+  } catch (e) {
+    if (window.console && console.warn) { console.warn('language switch:', e); }
+  }
+})();
+
 /* =========================================================
    追従ナビの現在地表示
    ---------------------------------------------------------
@@ -2168,6 +2454,16 @@ a.work:hover{
     if (nextBtn) { nextBtn.hidden = true; }
   }
 
+  function lang() {
+    return document.documentElement.lang === "en" ? "en" : "ja";
+  }
+
+  function captionFor(trigger) {
+    var en = trigger.getAttribute("data-caption-en");
+    if (lang() === "en" && en) { return en; }
+    return trigger.getAttribute("data-caption") || "";
+  }
+
   function show(i) {
     index = (i + triggers.length) % triggers.length;
     var trigger = triggers[index];
@@ -2175,8 +2471,10 @@ a.work:hover{
     var full = trigger.getAttribute("data-full");
     image.src = full || (source ? (source.currentSrc || source.src) : "");
     image.alt = source && source.alt ? source.alt : "";
-    caption.textContent = trigger.getAttribute("data-caption") || "";
-    box.setAttribute("aria-label", image.alt + "（" + (index + 1) + " / " + triggers.length + "）");
+    caption.textContent = captionFor(trigger);
+    box.setAttribute("aria-label", lang() === "en"
+      ? image.alt + " (" + (index + 1) + " of " + triggers.length + ")"
+      : image.alt + "（" + (index + 1) + " / " + triggers.length + "）");
   }
 
   function open(i) {
@@ -2197,6 +2495,11 @@ a.work:hover{
 
   triggers.forEach(function (trigger, i) {
     trigger.addEventListener("click", function () { open(i); });
+  });
+
+  // 表示言語が変わったら、開いている写真の説明と読み上げ用の名前も合わせる
+  document.addEventListener("langchange", function () {
+    if (!box.hidden) { show(index); }
   });
 
   if (closeBtn) { closeBtn.addEventListener("click", close); }
@@ -2327,6 +2630,10 @@ a.work:hover{
 
   var items = [];
 
+  function lang() {
+    return document.documentElement.lang === "en" ? "en" : "ja";
+  }
+
   roots.forEach(function (root) {
     var audio = root.querySelector("audio");
     var button = root.querySelector(".sample-play");
@@ -2343,10 +2650,27 @@ a.work:hover{
       seek: seek,
       cur: cur,
       dur: dur,
-      title: titleEl ? titleEl.textContent.trim() : "",
       seeking: false
     };
     items.push(item);
+
+    // 表示言語に合わせた、再生ボタン・シークバーの読み上げ用の名前
+    function sampleTitle() {
+      return titleEl ? titleEl.textContent.trim() : "";
+    }
+    function applyLabels(playing) {
+      var title = sampleTitle();
+      if (lang() === "en") {
+        button.setAttribute("aria-label", (playing ? "Pause " : "Play ") + title);
+        seek.setAttribute("aria-label", title + " playback position");
+      } else {
+        button.setAttribute("aria-label", title + (playing ? "を一時停止" : "を再生"));
+        seek.setAttribute("aria-label", title + "の再生位置");
+      }
+    }
+    item.refreshLabels = function () {
+      applyLabels(root.classList.contains("is-playing"));
+    };
 
     var fallback = parseFloat(root.getAttribute("data-duration")) || 0;
 
@@ -2386,7 +2710,7 @@ a.work:hover{
 
     function setState(playing) {
       root.classList.toggle("is-playing", playing);
-      button.setAttribute("aria-label", item.title + (playing ? "を一時停止" : "を再生"));
+      applyLabels(playing);
     }
 
     button.addEventListener("click", function () {
@@ -2447,6 +2771,11 @@ a.work:hover{
 
   // 音声が読めなかったときは、その場で分かるようにする
   if (!items.length) { return; }
+
+  // 表示言語が変わったら、各サンプルの読み上げ用の名前も合わせる
+  document.addEventListener("langchange", function () {
+    items.forEach(function (item) { item.refreshLabels(); });
+  });
 })();
 </script>
 </body>
